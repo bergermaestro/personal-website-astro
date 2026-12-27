@@ -44,7 +44,7 @@ export const BookSection = ({
           )}
         </motion.div>
         {recap && (
-          <motion.p className="max-w-[55ch] font-width-[95]" layout>
+          <motion.p className="max-w-[70ch] font-width-[95]" layout>
             {recap}
           </motion.p>
         )}

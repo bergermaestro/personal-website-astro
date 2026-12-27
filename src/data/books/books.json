@@ -127,9 +127,11 @@
     "title": "Lessons in Chemistry",
     "released": 2022,
     "author": "Bonnie Garmus",
-    "status": "to read",
+    "status": "finished",
     "cover": "../images/books/lessons-in-chemistry.jpg",
-    "isbn": 9780385697378
+    "isbn": 9780385697378,
+    "finished_on": "November 2026",
+    "rating": 10
   },
   {
     "title": "Who Moved My Cheese?",
@@ -137,7 +139,7 @@
     "released": 1998,
     "status": "finished",
     "cover": "../images/books/who-moved-my-cheese.jpg",
-    "rating": 7,
+    "rating": 6,
     "finished_on": "March 2025",
     "isbn": 9780091816971
   },
@@ -233,8 +235,48 @@
     "title": "Crooked Kingdom",
     "author": "Leigh Bardugo",
     "released": 2016,
-    "status": "currently reading",
+    "status": "finished",
     "cover": "../images/books/crooked-kingdom.avif",
+    "isbn": 9781250076977,
+    "rating": 9,
+    "finished_on": "May 2026"
+  },
+  {
+    "title": "The House in the Cerulean Sea",
+    "author": "TJ Klune",
+    "released": 2020,
+    "status": "finished",
+    "cover": "../images/books/house-cerulean-sea.jpg",
+    "isbn": 9781250217288,
+    "finished_on": "August 2026",
+    "rating": 9
+  },
+  {
+    "title": "Peck & Peck",
+    "author": "Bonnie Garmus",
+    "released": 2026,
+    "status": "finished",
+    "cover": "../images/books/peck-peck.jpg",
+    "isbn": 9781668258996,
+    "finished_on": "December 2026",
+    "rating": 7
+  },
+  {
+    "title": "Somewhere Beyond the Sea",
+    "author": "TJ Klune",
+    "released": 2024,
+    "status": "finished",
+    "cover": "../images/books/somewhere-beyond-sea.avif",
+    "isbn": 9781250881229,
+    "finished_on": "December 2026",
+    "rating": 8
+  },
+  {
+    "title": "Tomorrow, and Tomorrow, and Tomorrow",
+    "author": "Gabrielle Zevin",
+    "released": 2022,
+    "status": "currently reading",
+    "cover": "../images/books/tomorrow-tomorrow-tomorrow.avif",
     "isbn": 9781250076977
   }
 ]

@@ -20,6 +20,11 @@ const readBooksByYear = allBooks
   .filter(
     (book) => book.data.status === "finished" && book.data.finished_on !== null,
   )
+  .sort(
+    (a, b) =>
+      new Date(a.data.finished_on!).getTime() -
+      new Date(b.data.finished_on!).getTime(),
+  )
   .reduce((acc: { [key: number]: typeof allBooks }, book) => {
     const year = new Date(book.data.finished_on!).getFullYear();
     if (!acc[year]) {
@@ -61,7 +66,7 @@ const yearColors = ["yellow-600", "blue-600", "orange-600"];
   <div class="flex flex-col gap-8 pt-16 sm:flex-row">
     <div class="grow">
       <h2 class="font-phudu text-5xl font-bold text-yellow-600">Up Next</h2>
-      <div class="grid grid-flow-col grid-rows-3 gap-8 pt-8">
+      <div class="grid grid-cols-1 gap-8 pt-8 xl:grid-flow-col xl:grid-rows-3 xl:grid-cols-none">
         {
           unreadBooks.slice(0, 6).map((book, idx) => {
             const purchaseLink = book.data.url
