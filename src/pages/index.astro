@@ -1,11 +1,11 @@
 ---
-import BlogCard from "../components/BlogCard.astro";
-import SolidButton from "../components/buttons/SolidButton.astro";
-import Spacer from "../components/Spacer.astro";
 import MainLayout from "../layouts/MainLayout.astro";
-import ResumeItem from "../components/ResumeItem.astro";
-import Resume from "/Matthew_Berger_Resume_2026.pdf";
 import { getCollection } from "astro:content";
+import BookCover from "../components/BookCover.astro";
+import { Image } from "astro:assets";
+import ProfileImage from "../data/images/profile.png";
+import { Icon } from "astro-icon/components";
+import { fade } from "astro:transitions";
 
 const articles = await getCollection("posts");
 const jobs = await getCollection("jobs");
@@ -21,6 +21,12 @@ const posts = articles
     (a, b) =>
       new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf(),
   );
+
+const allBooks = await getCollection("books");
+
+const currentBook = allBooks.find(
+  (book) => book.data.status === "currently reading",
+)?.data;
 ---
 
 <MainLayout title="Matthew Berger">
@@ -32,37 +38,111 @@ const posts = articles
       class="text-center font-phudu text-6xl font-extrabold text-yellow-600 opacity-0 sm:text-8xl"
       transition:name="hero-title"
       id="hero-title"
+      transition:animate={fade({ duration: "0.1s" })}
     >
       I'm Matthew. <br /> Nice to Meet You!
     </h1>
   </div>
 
-  <Spacer />
+  <!-- <Spacer /> -->
 
-  <!-- Resume -->
-  <section class="flex flex-col-reverse gap-8 md:flex-row">
-    <div class="basis-2/3 space-y-8" id="resume-items">
-      {jobs && jobs.slice(0, 3).map((job) => <ResumeItem job={job} />)}
+  <section class="grid grid-cols-2 gap-6 pt-6 md:grid-cols-3 lg:grid-cols-4">
+    <div
+      class="col-span-2 flex flex-col place-content-between place-items-end gap-4 rounded-3xl bg-livid-700 p-6"
+    >
+      <div>
+        <h2 class="pb-4 font-phudu text-4xl font-[450] text-yellow-600">
+          Matthew Berger
+        </h2>
+        <div class="flex flex-col gap-6 sm:flex-row">
+          <div class="w-48 md:basis-1/3">
+            <Image src={ProfileImage} alt="Matthew Berger" width={450} />
+          </div>
+          <div class="basis-2/3 text-pretty pr-4 font-width-[96]">
+            <p class="pb-4">
+              I’m currently working as a Software Engineer at <a
+                class="underline underline-offset-2 hover:text-livid-200"
+                href="https://spellbook.com"
+                target="_blank">Spellbook</a
+              >. I recently graduated from the <a
+                class="underline underline-offset-2 hover:text-livid-200"
+                href="https://uwaterloo.ca"
+                target="_blank">University of Waterloo</a
+              > with a degree in Combinatorics and Optimisation.
+            </p>
+            <p>In my free time I enjoy photography, cooking, and typography.</p>
+          </div>
+        </div>
+      </div>
+      <ul class="float-right inline-flex justify-between gap-3 md:text-right">
+        <li>
+          <a
+            class="transition-colors hover:text-livid-200"
+            href="https://github.com/bergermaestro"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Icon name="ri:github-fill" size="24" />
+          </a>
+        </li>
+        <li>
+          <a
+            class="transition-colors hover:text-livid-200"
+            href="https://www.linkedin.com/in/matthewaberger/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Icon name="ri:linkedin-box-fill" size="26" />
+          </a>
+        </li>
+        <li>
+          <a
+            class="transition-colors hover:text-livid-200"
+            href="mailto:hi@matthewberger.ca"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Icon name="ph:envelope-simple-bold" size="26" />
+          </a>
+        </li>
+      </ul>
     </div>
-    <div class="basis-1/3 rounded-3xl bg-orange-600 p-8">
-      <h2
-        class="py-8 font-phudu text-5xl font-extrabold text-yellow-600 sm:text-8xl md:rotate-180 md:text-8xl md:[writing-mode:vertical-lr]"
+    <div
+      class="flex flex-col place-content-between gap-4 rounded-3xl bg-orange-600 p-6"
+    >
+      {
+        currentBook && (
+          <div class="w-48 pr-12 lg:w-auto">
+            <BookCover book={currentBook} width={600} />
+          </div>
+        )
+      }
+      <h2 class="font-phudu text-3xl font-[450] text-livid-200">In Progress</h2>
+    </div>
+    <div
+      class="flex place-content-end items-end overflow-clip rounded-3xl bg-yellow-600 p-6 md:hidden lg:flex"
+    >
+      <svg
+        width="177"
+        height="175"
+        viewBox="0 0 177 175"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
       >
-        My Experience
-      </h2>
-      <SolidButton
-        text="View Full Resume"
-        path={Resume}
-        background="yellow"
-        foreground="orange"
-        target="_blank"
-      />
+        <path
+          d="M66.0264 86.6602C66.0265 98.6253 75.5743 108.36 87.4668 108.661L88.0352 108.669C75.88 108.669 66.0264 118.523 66.0264 130.678C66.0264 142.643 75.5742 152.378 87.4668 152.68L88.0352 152.687C75.88 152.687 66.0264 162.54 66.0264 174.695C66.0264 162.54 56.1726 152.687 44.0176 152.687C31.8624 152.687 22.0088 162.54 22.0088 174.695C22.0088 162.73 12.4601 152.995 0.567383 152.693L0 152.687C12.1549 152.686 22.0087 142.833 22.0088 130.678C22.0088 118.712 12.4601 108.977 0.567383 108.676L0 108.669C11.9652 108.669 21.6999 99.1202 22.001 87.2275L22.0088 86.6602L22.0156 87.2275C22.3167 99.1204 32.0522 108.669 44.0176 108.669C56.1725 108.669 66.0263 98.8151 66.0264 86.6602ZM44.0176 108.669C31.8624 108.669 22.0088 118.523 22.0088 130.678C22.0088 142.833 31.8625 152.687 44.0176 152.687C56.1725 152.686 66.0263 142.833 66.0264 130.678C66.0264 118.523 56.1726 108.669 44.0176 108.669Z"
+          fill="#E9BE52"></path>
+        <path
+          d="M154.026 0C154.026 12.155 163.88 22.0086 176.035 22.0088C163.88 22.0089 154.027 31.8626 154.026 44.0176C154.026 56.1726 163.88 66.0262 176.035 66.0264C163.88 66.0265 154.027 75.8803 154.026 88.0352C154.026 75.8802 144.173 66.0264 132.018 66.0264C119.863 66.0265 110.009 75.8802 110.009 88.0352C110.009 75.8802 100.155 66.0264 88 66.0264C100.155 66.0264 110.009 56.1727 110.009 44.0176C110.009 31.8626 100.155 22.0088 88 22.0088C100.155 22.0088 110.009 12.1551 110.009 0C110.009 12.1551 119.863 22.0087 132.018 22.0088C144.173 22.0088 154.026 12.1551 154.026 0ZM132.018 22.0088C119.863 22.0089 110.009 31.8626 110.009 44.0176C110.009 56.1727 119.863 66.0263 132.018 66.0264C144.173 66.0264 154.026 56.1727 154.026 44.0176C154.026 31.8626 144.173 22.0088 132.018 22.0088Z"
+          fill="#E9BE52"></path>
+        <path
+          d="M154.062 86.6602C154.063 98.6252 163.61 108.36 175.503 108.661L176.071 108.669C163.916 108.669 154.062 118.523 154.062 130.678C154.063 142.643 163.61 152.377 175.503 152.679L176.071 152.687C163.916 152.687 154.062 162.54 154.062 174.695C154.062 162.54 144.209 152.687 132.054 152.687C119.899 152.687 110.045 162.54 110.045 174.695C110.045 162.73 100.496 152.995 88.6035 152.693L88.0361 152.687C100.191 152.686 110.045 142.833 110.045 130.678C110.045 118.712 100.496 108.977 88.6035 108.676L88.0361 108.669C100.001 108.669 109.736 99.1201 110.037 87.2275L110.045 86.6602L110.052 87.2275C110.353 99.1203 120.088 108.669 132.054 108.669C144.209 108.669 154.062 98.815 154.062 86.6602ZM132.054 108.669C119.899 108.669 110.045 118.523 110.045 130.678C110.045 142.833 119.899 152.687 132.054 152.687C144.209 152.686 154.062 142.833 154.062 130.678C154.062 118.523 144.209 108.669 132.054 108.669Z"
+          fill="#E9BE52"></path>
+      </svg>
     </div>
   </section>
 
-  <Spacer />
-
-  <!-- Projects -->
+  <!-- 
   <h2 class="font-phudu text-6xl font-extrabold text-yellow-600 sm:text-8xl">
     My Projects
   </h2>
@@ -95,7 +175,6 @@ const posts = articles
 
   <Spacer />
 
-  <!--  Thoughts -->
   <section class="flex flex-col gap-8 md:flex-row">
     <div class="basis-1/3 rounded-3xl bg-yellow-600 p-8">
       <h2
@@ -126,7 +205,7 @@ const posts = articles
             ))
       }
     </div>
-  </section>
+  </section> -->
 </MainLayout>
 
 <script>
@@ -135,14 +214,6 @@ const posts = articles
   document.addEventListener("astro:page-load", () => {
     inView("#hero-title", (info) => {
       animate(info.target, { opacity: 1 }, { duration: 0.5 });
-    });
-
-    inView("#resume-items > div", (info) => {
-      animate(
-        info.target,
-        { y: 0, opacity: 1 },
-        { delay: stagger(0.2, { startDelay: 0.5 }) },
-      );
     });
   });
 </script>

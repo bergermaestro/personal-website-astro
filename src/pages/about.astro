@@ -2,6 +2,13 @@
 import { fade } from "astro:transitions";
 import ResumeCard from "../components/ResumeCard.astro";
 import MainLayout from "../layouts/MainLayout.astro";
+import { getCollection } from "astro:content";
+import ResumeItem from "../components/ResumeItem.astro";
+import SolidButton from "../components/buttons/SolidButton.astro";
+import Resume from "/Matthew_Berger_Resume_2026.pdf";
+import Spacer from "../components/Spacer.astro";
+
+const jobs = await getCollection("jobs");
 ---
 
 <MainLayout title="Matthew Berger | About">
@@ -21,40 +28,74 @@ import MainLayout from "../layouts/MainLayout.astro";
     class="flex flex-col items-center gap-8 pt-28 md:flex-row md:items-start"
   >
     <div class="prose prose-slate prose-invert">
-      Hi!
-      <br /><br />
-      I'm Matthew, a third year Combinatorics and Optimization student at the University
-      of Waterloo, and this is my small corner of the internet.
-      <br /><br />
-      Ever since I was young I've been passionate for computers and technology. Before
-      learning to code, much of my time on the computer was spent editing photographs
-      I had taken or designing posters for random events. Still today, I unabashedly
-      consider one of my hobbies to be <i>typefaces</i>, because I am always
-      amazed by how subtle changes to universal letterforms can so significantly
-      affect how we percieve them. (i.e. <span class="font-['Times_New_Roman']"
-        >Times New Roman</span
-      > versus <span class="font-['Comic_Sans_MS']">Comic Sans</span>)
-      <br /><br />
-      Yet, my interest in mathematics has also given me a strong technical skillset.
-      In my coursework, I have extensively covered areas such as linear programming,
-      combinatorial optimization, computational discrete optimization, algorithmic
-      problem solving (including dynamic programming), and algorithm design. These
-      courses have not only equipped me with a strong theoretical foundation but
-      have also honed my ability to communicate complex ideas and solve challenging
-      problems.
-      <br /><br />
-      Outside of the time I spend on the computer, I can never turn down a good hike,
-      so don't be surprised if you find some of my photos dotted around the site!
-      <br /><br />
-      I'd be happy to hear any projects you might want to collaborate on, so feel
-      free to drop me an e-mail at <a href="mailto:hi@matthewberger.ca"
-        >hi@matthewberger.ca</a
-      >.
-      <br /><br />
-      Thanks for reading, and I hope to hear from you soon!
-      <br />
-      - Matthew
+      <p>Hi,</p>
+      <p>
+        I’m Matthew, currently working as a Software Engineer at <a
+          href="https://spellbook.com"
+          target="_blank">Spellbook</a
+        >. I recently graduated from the <a
+          href="https://uwaterloo.ca"
+          target="_blank">University of Waterloo</a
+        > with a degree in Combinatorics and Optimisation.
+      </p>
+      <p>
+        I think about my involvement in technology through the idea of how we
+        influence and are influenced by the systems around us. This is also the
+        inspiration behind some of my other interests, such as typefaces.
+        Specifically, I find myself awed by the way that subtle changes to
+        letterforms can so significantly affect how we percieve them. (i.e. <span
+          class="font-['Times_New_Roman']">Times New Roman</span
+        > versus <span class="font-['Comic_Sans_MS']">Comic Sans</span>)
+      </p>
+      <p>
+        Outside of the time I spend on the computer, I enjoy hiking, cooking,
+        and baking.
+      </p>
+      <p>
+        I'd be happy to hear any projects you might want to collaborate on, so
+        feel free to drop me a line at <a href="mailto:hi@matthewberger.ca"
+          >hi@matthewberger.ca</a
+        >.
+      </p>
+      <p>- Matthew</p>
     </div>
-    <ResumeCard />
+    <!-- <ResumeCard /> -->
   </div>
+
+  <Spacer />
+
+  <!-- Resume -->
+  <section class="flex flex-col-reverse gap-8 md:flex-row-reverse">
+    <div class="basis-2/3 space-y-8" id="resume-items">
+      {jobs && jobs.slice(0, 3).map((job) => <ResumeItem job={job} />)}
+    </div>
+    <div class="basis-1/3 rounded-3xl bg-orange-600 p-8">
+      <h2
+        class="py-8 font-phudu text-5xl font-extrabold text-yellow-600 sm:text-8xl md:rotate-180 md:text-8xl md:[writing-mode:vertical-lr]"
+      >
+        My Experience
+      </h2>
+      <SolidButton
+        text="View Full Resume"
+        path={Resume}
+        background="yellow"
+        foreground="orange"
+        target="_blank"
+      />
+    </div>
+  </section>
 </MainLayout>
+
+<script>
+  import { animate, inView, stagger } from "motion";
+
+  document.addEventListener("astro:page-load", () => {
+    inView("#resume-items > div", (info) => {
+      animate(
+        info.target,
+        { y: 0, opacity: 1 },
+        { delay: stagger(0.2, { startDelay: 0.1 }) },
+      );
+    });
+  });
+</script>
