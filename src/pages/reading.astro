@@ -56,7 +56,7 @@ const yearColors = ["yellow-600", "blue-600", "orange-600"];
     transition:name="hero"
   >
     <h1
-      class="text-center font-phudu text-8xl font-extrabold text-yellow-600"
+      class="p-4 text-center font-phudu text-8xl font-extrabold text-yellow-600"
       transition:name="hero-title"
       transition:animate={fade({ duration: "0.1s" })}
     >
@@ -66,7 +66,9 @@ const yearColors = ["yellow-600", "blue-600", "orange-600"];
   <div class="flex flex-col gap-8 pt-16 sm:flex-row">
     <div class="grow">
       <h2 class="font-phudu text-5xl font-bold text-yellow-600">Up Next</h2>
-      <div class="grid grid-cols-1 gap-8 pt-8 xl:grid-flow-col xl:grid-rows-3 xl:grid-cols-none">
+      <div
+        class="grid grid-cols-1 gap-8 pt-8 xl:grid-flow-col xl:grid-cols-none xl:grid-rows-3"
+      >
         {
           unreadBooks.slice(0, 6).map((book, idx) => {
             const purchaseLink = book.data.url
